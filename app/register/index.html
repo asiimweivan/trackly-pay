@@ -46,6 +46,7 @@ a{color:inherit}
 .top .brand{visibility:hidden}
 .top-r{display:flex;align-items:center;gap:1rem;margin-left:auto;font-size:.95rem;color:var(--mut)}
 .top-r a{color:var(--tealD);font-weight:700;text-decoration:none}
+.lgs{display:inline-flex;padding:3px;border:1.5px solid var(--line);border-radius:999px;background:#fff}.lgs button{border:0;background:transparent;font:inherit;font-weight:800;font-size:.8rem;letter-spacing:.02em;color:var(--mut);padding:.38rem .7rem;border-radius:999px;cursor:pointer;min-height:32px}.lgs button:hover{color:var(--ink)}.lgs button[aria-pressed=true]{background:var(--tealD);color:#fff}.lgs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .top-r a:hover{text-decoration:underline}
 .homebtn{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)!important;font-weight:700;text-decoration:none!important}.homebtn:hover{border-color:var(--teal);color:var(--tealD)!important}@media(max-width:460px){.top-r{gap:.6rem}.homebtn{padding:.5rem}.homebtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .homebtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -165,6 +166,7 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
    <span><span class="wm">TRACK<i>LY</i></span><small data-t="tag">Business Operating System</small></span>
   </a>
   <div class="top-r">
+   <div class="lgs" id="lgs" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="rw" aria-pressed="false">RW</button><button type="button" data-l="fr" aria-pressed="false">FR</button></div>
    <a class="homebtn" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg><span data-t="home">Home</span></a> <span class="t-q" data-t="have">Already have an account?</span> <a href="/app/login/" data-t="login">Log in</a>
   </div>
  </div>
@@ -359,6 +361,8 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
     var rfc=new URLSearchParams(location.search).get("ref");if(rfc){var rfe=document.getElementById("ref");if(rfe)rfe.value=rfc.replace(/[^A-Za-z0-9-]/g,"").toUpperCase().slice(0,30)}
   }catch(e){}
   function tr(k){return T[lang][k]||T.en[k]||k}
+  function syncLang(){Array.prototype.forEach.call(document.querySelectorAll("#lgs button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang?"true":"false")})}
+  Array.prototype.forEach.call(document.querySelectorAll("#lgs button"),function(b){b.addEventListener("click",function(){var c=b.getAttribute("data-l");if(c===lang||!T[c])return;lang=c;try{localStorage.setItem("tk_lang",c)}catch(e){}apply()})});
 
   var state={role:"owner",step:1,type:"",geo:null,geoLoading:null,registered:false,busy:false,pw:false};
   var errBox=$("#error"),wakeBox=$("#wake");
@@ -368,7 +372,7 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
     var d=T[lang];
     $$("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(d[k]!=null)e.textContent=d[k]});
     $$("img[data-img]").forEach(function(i){i.src="/img/tk-"+lang+"-"+i.getAttribute("data-img")+".webp"});
-    document.documentElement.lang=lang;
+    document.documentElement.lang=lang;syncLang();
     $("#eye").setAttribute("aria-label",tr(state.pw?"eye_hide":"eye_show"));
     renderTypes();renderGeo();strength();syncButtons();
     document.title=d.title+" | Trackly";
