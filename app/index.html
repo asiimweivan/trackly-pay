@@ -1641,6 +1641,8 @@ function payIntent(){
  try{var cy=localStorage.getItem("tk_plan_cycle");localStorage.removeItem("tk_plan_cycle");if(cy==="yearly"||cy==="monthly")PY.cyc=cy}catch(e){}
  try{var s=localStorage.getItem("tk_plan_intent");if(s){localStorage.removeItem("tk_plan_intent");if(!k)k=s}}catch(e){}
  k=String(k||"").toLowerCase();
+ var fq=false;try{fq=localStorage.getItem("tk_first_qs")==="1";if(fq)localStorage.removeItem("tk_first_qs")}catch(e){}
+ if(fq&&!S.sales.length&&!(PLAN[k]&&k!=="ubuntu")){location.hash="#/";setTimeout(function(){if(!S.sales.length)qsOpen()},700);return}
  var ch=false;try{ch=localStorage.getItem("tk_choose_plan")==="1";if(ch)localStorage.removeItem("tk_choose_plan")}catch(e){}
  if(ch&&!(PLAN[k]&&k!=="ubuntu")&&S.plan==="ubuntu"){PL.first=true;location.hash="#/plans";return}
  if(PLAN[k]&&k!=="ubuntu"&&!(S.sub&&S.sub.isActive&&S.plan===k&&S.sub.currentPeriodEnd))setTimeout(function(){pyOpen(k)},350);
