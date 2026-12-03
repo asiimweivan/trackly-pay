@@ -1293,6 +1293,7 @@ function lbl(dest){return tx().l[GATE[dest][0]]}
 function fmtC(n){n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":n.toLocaleString("en-US")}
 function fmtN(n){return (Number(n)||0).toLocaleString("en-US")}
 function pdate(s){if(!s)return null;return new Date(/Z$|[+-]\d\d:?\d\d$/.test(s)?s:s+"Z")}
+function sFix(s,tot,its){if(!s.createdAt)s.createdAt=new Date().toISOString();if(s.total==null&&tot!=null)s.total=tot;if(!Array.isArray(s.items)&&its)s.items=its.map(function(i){return{productId:i.id,productName:i.name,quantity:i.qty,unitPrice:i.price,total:i.qty*i.price}});return s}
 function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
 function sameMonth(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()}
 function lastMonth(a,b){var p=new Date(b.getFullYear(),b.getMonth()-1,1);return a.getFullYear()===p.getFullYear()&&a.getMonth()===p.getMonth()}
@@ -2446,7 +2447,7 @@ function charge(){
  POS.saving=true;POS.err="";updateCash();
  post("/businesses/"+S.bizId+"/sales",body).then(function(sale){
   POS.cart.forEach(function(i){var p=S.products.filter(function(x){return String(x.id)===String(i.pid)})[0];if(p)p.stockQuantity=Math.max(0,Number(p.stockQuantity)-i.qty)});
-  if(sale&&sale.id)S.sales.unshift(sale);
+  if(sale&&sale.id){sFix(sale,T0.grand,POS.cart.map(function(i){return{id:i.pid,name:i.name,qty:i.qty,price:i.price}}));S.sales.unshift(sale)}
   POS.done={sale:sale||{},cash:POS.pay==="Cash"?cash:0,items:POS.cart.map(function(i){return{name:i.name,qty:i.qty,price:i.price}}),grand:T0.grand,pay:POS.pay,cust:c?c.name:""};
   POS.cart=[];POS.cash="";POS.cust="";POS.saving=false;draw();window.scrollTo(0,0);
  }).catch(function(e){
@@ -2499,7 +2500,7 @@ function qsSave(pay){
   var body={items:[{productId:p.id,quantity:1,unitPrice:amt,discount:0}],paymentMethod:pay,discountAmount:0,notes:"Quick sale: "+note};
   return post("/businesses/"+S.bizId+"/sales",body);
  }).then(function(sale){
-  if(sale&&sale.id)S.sales.unshift(sale);
+  if(sale&&sale.id){sFix(sale,amt,[{id:prod.id,name:prod.name||note,qty:1,price:amt}]);S.sales.unshift(sale)}
   POS.done={sale:sale||{},cash:0,items:[{name:prod.name||note,qty:1,price:amt}],grand:amt,pay:pay,cust:""};
   POS.saving=false;modalClose();
   if(location.hash==="#/s/new-sale")draw();else location.hash="#/s/new-sale";
@@ -3728,7 +3729,7 @@ function qoConvert(q){
   if(q.customerId){body.customerId=q.customerId}if(q.customerName)body.customerName=q.customerName;
   post("/businesses/"+S.bizId+"/sales",body).then(function(sale){
    it.forEach(function(i){var p=S.products.filter(function(x){return String(x.id)===String(i.id)})[0];if(p&&!p.isService)p.stockQuantity=Math.max(0,Number(p.stockQuantity||0)-i.qty)});
-   if(sale&&sale.id)S.sales.unshift(sale);QO.busy=false;
+   if(sale&&sale.id){sFix(sale,null,it.map(function(i){return{id:i.id,name:i.name,qty:i.qty,price:i.price}}));S.sales.unshift(sale)}QO.busy=false;
    return send("PATCH","/businesses/"+S.bizId+"/quotations/"+q.id+"/status?status=converted").catch(function(){}).then(function(){q.status="converted";modalClose();renderQO();showToast(t.converted)});
   }).catch(function(e){QO.busy=false;b.disabled=false;b.innerHTML=ico("cart")+esc(t.convert);var m=errMsg(e);dlgErr(m==="__limit"?it0().errSave:m||it0().errSave)});
  });
