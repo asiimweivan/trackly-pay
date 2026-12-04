@@ -1945,6 +1945,9 @@ function agView(r){
   ap_dist:["District","Akarere","District"],
   ap_pickd:["Select district","Hitamo akarere","Choisir le district"],
   ap_sec:["Sector","Umurenge","Secteur"],
+  ap_agree:["I accept the","Nemeye","J'accepte l'"],
+  ap_agl:["Agent Agreement","Amasezerano y'umukozi","accord de l'agent"],
+  ap_e_agree:["Accept the Agent Agreement to continue.","Emera amasezerano y'umukozi kugira ngo ukomeze.","Acceptez l'accord de l'agent pour continuer."],
   ap_picks:["Select sector","Hitamo umurenge","Choisir le secteur"],
   ap_pickc:["Select cell (optional)","Hitamo akagari (si ngombwa)","Choisir la cellule (facultatif)"],
   ap_cell:["Cell (optional)","Akagari (si ngombwa)","Cellule (facultatif)"],
@@ -1976,6 +1979,7 @@ function apProvince(d){var i=STD.indexOf(d);return i<0?"":i<3?"Kigali City":i<8?
 function apRead(){
  var v=apV(),m={apn:"name",apid:"nid",apph:"phone",apmo:"momo",apem:"email",apdi:"district",apse:"sector",apce:"cell",apwh:"why"};
  for(var id in m){var e=document.getElementById(id);if(e)v[m[id]]=e.value}
+ var ck=document.getElementById("apag");if(ck)v.agree=ck.checked
 }
 function apCheck(st){
  var v=apV();
@@ -1990,6 +1994,7 @@ function apCheck(st){
  }else{
   if(String(v.why).trim().length<20)return ag("ap_e_why");
   var m=agMomoOk(v.momo,v.prov);if(m)return m;
+  if(!v.agree)return ag("ap_e_agree");
   if(v.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v.email).trim()))return ag("bademail");
  }
  return "";
@@ -2013,6 +2018,7 @@ function apHtml(){
   h+='<div class="fld"><label for="apmo">'+esc(ag("momo"))+'</label><div class="agph"><span class="pre">'+flag("rw",true)+'+250</span><input class="inp" id="apmo" inputmode="numeric" maxlength="20" placeholder="78X XXX XXX" value="'+esc(v.momo)+'"></div></div>';
   h+=agFld("apem",ag("mail"),v.email,'type="email" inputmode="email"')+'<p class="emhint" style="margin:-.4rem 0 .9rem">'+esc(ag("mailx"))+'</p>';
  }
+ if(st===2)h+='<label style="display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1rem;font-size:.92rem;cursor:pointer"><input type="checkbox" id="apag" style="width:20px;height:20px;flex:none;margin-top:2px"'+(v.agree?" checked":"")+'><span>'+esc(ag("ap_agree"))+' <a href="/agent-terms.html" target="_blank" rel="noopener" style="font-weight:700">'+esc(ag("ap_agl"))+'</a></span></label>';
  h+='<p class="agerr" id="aperr" role="alert"'+(APF.err?"":" hidden")+'>'+esc(APF.err)+'</p><div class="apbt">'+(st>0?'<button type="button" class="pb o" id="apbk">'+esc(ag("ap_back"))+'</button>':'')+'<button type="button" class="pb p" id="apnx"'+(APF.busy||APF.up?" disabled":"")+'>'+esc(st===2?ag("ap_sub"):ag("ap_next"))+'</button></div></section></div>';
  return h;
 }
@@ -2168,7 +2174,7 @@ function agBind(){if($("#apw"))apBind();
    if(m){er.textContent=m;er.hidden=false;return}
    er.hidden=true;var b=$("#agsv");b.disabled=true;
    var d=String(mo).replace(/\D/g,"").replace(/^250/,"").replace(/^0/,"");
-   var body={momoNumber:d,momoProvider:prov};if(em)body.email=em;
+   var body={momoNumber:"+250"+d,momoProvider:prov};if(em)body.email=em;
    send("PATCH","/agents/me",body).then(function(p){AG.p=p||AG.p;b.disabled=false;agToast(ag("saved"))}).catch(function(x){b.disabled=false;if(x&&x.status===401){clearAll();toLogin();return}er.textContent=(x&&x.msg)||ag("failed");er.hidden=false});
   });
  }
