@@ -1945,6 +1945,8 @@ function agView(r){
   ap_dist:["District","Akarere","District"],
   ap_pickd:["Select district","Hitamo akarere","Choisir le district"],
   ap_sec:["Sector","Umurenge","Secteur"],
+  ap_picks:["Select sector","Hitamo umurenge","Choisir le secteur"],
+  ap_pickc:["Select cell (optional)","Hitamo akagari (si ngombwa)","Choisir la cellule (facultatif)"],
   ap_cell:["Cell (optional)","Akagari (si ngombwa)","Cellule (facultatif)"],
   ap_why:["Why do you want to be a Trackly agent?","Kuki ushaka kuba umukozi wa Trackly?","Pourquoi voulez-vous devenir agent Trackly ?"],
   ap_whyph:["Tell us about your experience meeting business owners.","Tubwire uburambe ufite mu guhura n'ba nyir'ubucuruzi.","Parlez-nous de votre expérience auprès des commerçants."],
@@ -1965,6 +1967,10 @@ function agView(r){
  for(var k in T)AGT[k]=T[k];
 })();
 var APF={st:0,v:null,up:false,busy:false,err:""};
+var APG=null,APGL=false;
+function apGeo(){if(APG||APGL)return;APGL=true;fetch("/app/geo.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var m={};for(var p in j)for(var d in j[p])m[d]=j[p][d];APG=m;if(APF.st===1)draw()}).catch(function(){APGL=false})}
+function apKeys(o){return o?Object.keys(o).sort(function(a,b){return a.localeCompare(b)}):[]}
+function apSel(id,lab,ph,list,cur){return '<div class="fld"><label for="'+id+'">'+esc(lab)+'</label><select class="inp" id="'+id+'"><option value="">'+esc(ph)+'</option>'+list.map(function(x){return '<option value="'+esc(x)+'"'+(x===cur?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></div>'}
 function apV(){if(!APF.v){var u=S.user||{},ph=rwDigits(u.phone||"");APF.v={name:u.fullName||u.name||"",nid:"",phone:ph,photo:"",district:"",sector:"",cell:"",why:"",prov:netOf(ph)||"mtn",momo:ph,email:u.email||""}}return APF.v}
 function apProvince(d){var i=STD.indexOf(d);return i<0?"":i<3?"Kigali City":i<8?"Northern Province":i<16?"Southern Province":i<23?"Eastern Province":"Western Province"}
 function apRead(){
@@ -1998,7 +2004,9 @@ function apHtml(){
   h+='<div class="fld"><label>'+esc(ag("ap_photo"))+'</label><div class="apph">'+(v.photo?'<img src="'+esc(v.photo)+'" alt="">':'<span class="nop">'+ico("user")+'</span>')+'<div><button type="button" class="pb o" id="appk"'+(APF.up?" disabled":"")+'>'+ico("up")+esc(APF.up?ag("ap_upl"):v.photo?ag("ap_change"):ag("ap_pick"))+'</button><input type="file" id="appf" accept="image/*" hidden></div></div></div>';
  }else if(st===1){
   h+='<div class="fld"><label for="apdi">'+esc(ag("ap_dist"))+'</label><select class="inp" id="apdi"><option value="">'+esc(ag("ap_pickd"))+'</option>'+STD.map(function(d){return '<option value="'+esc(d)+'"'+(d===v.district?" selected":"")+'>'+esc(d)+'</option>'}).join("")+'</select></div>';
-  h+=agFld("apse",ag("ap_sec"),v.sector)+agFld("apce",ag("ap_cell"),v.cell);
+  apGeo();var gd=APG&&v.district?APG[v.district]:null;
+  if(gd){h+=apSel("apse",ag("ap_sec"),ag("ap_picks"),apKeys(gd),v.sector);var gc=v.sector?gd[v.sector]:null;h+=apSel("apce",ag("ap_cell"),ag("ap_pickc"),apKeys(gc),v.cell)}
+  else h+=agFld("apse",ag("ap_sec"),v.sector)+agFld("apce",ag("ap_cell"),v.cell);
  }else{
   h+='<div class="fld"><label for="apwh">'+esc(ag("ap_why"))+'</label><textarea class="inp" id="apwh" rows="4" maxlength="2000" placeholder="'+esc(ag("ap_whyph"))+'">'+esc(v.why)+'</textarea></div>';
   h+='<div class="fld"><label>'+esc(ag("prov"))+'</label><div class="agseg" role="radiogroup"><button type="button" role="radio" data-apm="mtn" aria-checked="'+(v.prov==="mtn")+'"><img src="'+NETLOGO.mtn+'" alt="" width="44" height="44"><span>MTN MoMo</span></button><button type="button" role="radio" data-apm="airtel" aria-checked="'+(v.prov==="airtel")+'"><img src="'+NETLOGO.airtel+'" alt="" width="44" height="44"><span>Airtel Money</span></button></div></div>';
@@ -2013,6 +2021,8 @@ function apBind(){
  var bk=$("#apbk");if(bk)bk.addEventListener("click",function(){apRead();go(APF.st-1)});
  $$("[data-apm]").forEach(function(b){b.addEventListener("click",function(){apRead();apV().prov=b.getAttribute("data-apm");APF.err="";draw()})});
  ["apph","apmo"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){this.value=rwDigits(this.value)})});
+ var adi=$("#apdi");if(adi)adi.addEventListener("change",function(){apRead();var v=apV();v.sector="";v.cell="";APF.err="";draw()});
+ var ase=$("#apse");if(ase&&ase.tagName==="SELECT")ase.addEventListener("change",function(){apRead();apV().cell="";APF.err="";draw()});
  var idn=$("#apid");if(idn)idn.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,16)});
  var pk=$("#appk"),pf=$("#appf");
  if(pk&&pf){
