@@ -2028,7 +2028,7 @@ function apBind(){
   apRead();var m=apCheck(APF.st),er=$("#aperr");
   if(m){APF.err=m;er.textContent=m;er.hidden=false;return}
   if(APF.st<2){go(APF.st+1);return}
-  var v=apV(),body={fullName:String(v.name).trim(),phone:rwDigits(v.phone),nationalId:String(v.nid).replace(/\s/g,""),province:apProvince(v.district),district:v.district,sector:String(v.sector).trim(),motivation:String(v.why).trim(),momoNumber:rwDigits(v.momo),momoProvider:v.prov,photoUrl:v.photo};
+  var v=apV(),body={fullName:String(v.name).trim(),phone:"+250"+rwDigits(v.phone),nationalId:String(v.nid).replace(/\s/g,""),province:apProvince(v.district),district:v.district,sector:String(v.sector).trim(),motivation:String(v.why).trim(),momoNumber:"+250"+rwDigits(v.momo),momoProvider:v.prov,photoUrl:v.photo};
   if(String(v.cell).trim())body.cell=String(v.cell).trim();
   if(String(v.email).trim())body.email=String(v.email).trim();
   APF.busy=true;APF.err="";nx.disabled=true;
