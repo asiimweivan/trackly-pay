@@ -1947,6 +1947,9 @@ function agView(r){
   ap_sec:["Sector","Umurenge","Secteur"],
   ap_agree:["I accept the","Nemeye","J'accepte l'"],
   ap_agl:["Agent Agreement","Amasezerano y'umukozi","accord de l'agent"],
+  ap_rng:["Business contacts","Ubunini bw'abakenye bawe","Contacts commerciaux"],
+  ap_rngh:["How many business owners can you reach?","Ni abacuruzi bangahe wabasha kugeraho?","Combien de commer\u00e7ants pouvez-vous joindre ?"],
+  ap_e_rng:["Select your contact range.","Hitamo ubunini bw'abakenye bawe.","S\u00e9lectionnez votre plage."],
   ap_e_agree:["Accept the Agent Agreement to continue.","Emera amasezerano y'umukozi kugira ngo ukomeze.","Acceptez l'accord de l'agent pour continuer."],
   ap_picks:["Select sector","Hitamo umurenge","Choisir le secteur"],
   ap_pickc:["Select cell (optional)","Hitamo akagari (si ngombwa)","Choisir la cellule (facultatif)"],
@@ -1994,6 +1997,7 @@ function apCheck(st){
  }else{
   if(String(v.why).trim().length<20)return ag("ap_e_why");
   var m=agMomoOk(v.momo,v.prov);if(m)return m;
+  if(!v.range)return ag("ap_e_rng");
   if(!v.agree)return ag("ap_e_agree");
   if(v.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v.email).trim()))return ag("bademail");
  }
@@ -2018,6 +2022,7 @@ function apHtml(){
   h+='<div class="fld"><label for="apmo">'+esc(ag("momo"))+'</label><div class="agph"><span class="pre">'+flag("rw",true)+'+250</span><input class="inp" id="apmo" inputmode="numeric" maxlength="20" placeholder="78X XXX XXX" value="'+esc(v.momo)+'"></div></div>';
   h+=agFld("apem",ag("mail"),v.email,'type="email" inputmode="email"')+'<p class="emhint" style="margin:-.4rem 0 .9rem">'+esc(ag("mailx"))+'</p>';
  }
+ if(st===2){h+='<div class="fld"><label>'+esc(ag("ap_rng"))+'</label><p style="margin:.1rem 0 .5rem;font-size:.85rem;color:#5b6785">'+esc(ag("ap_rngh"))+'</p><div style="display:flex;flex-wrap:wrap;gap:.5rem">'+["Under 10","10\u201330","30\u201360","60\u2013100","100+"].map(function(r){var on=v.range===r;return '<button type="button" class="aprg" data-r="'+esc(r)+'" style="font:inherit;font-weight:700;padding:.55rem 1rem;border-radius:99px;cursor:pointer;border:1.5px solid '+(on?"#0a8577":"#d5dcec")+';background:'+(on?"#0a8577":"#fff")+';color:'+(on?"#fff":"#16213f")+'">'+esc(r)+'</button>'}).join("")+'</div></div>'}
  if(st===2)h+='<label style="display:flex;gap:.6rem;align-items:flex-start;margin:.2rem 0 1rem;font-size:.92rem;cursor:pointer"><input type="checkbox" id="apag" style="width:20px;height:20px;flex:none;margin-top:2px"'+(v.agree?" checked":"")+'><span>'+esc(ag("ap_agree"))+' <a href="/agent-terms.html" target="_blank" rel="noopener" style="font-weight:700">'+esc(ag("ap_agl"))+'</a></span></label>';
  h+='<p class="agerr" id="aperr" role="alert"'+(APF.err?"":" hidden")+'>'+esc(APF.err)+'</p><div class="apbt">'+(st>0?'<button type="button" class="pb o" id="apbk">'+esc(ag("ap_back"))+'</button>':'')+'<button type="button" class="pb p" id="apnx"'+(APF.busy||APF.up?" disabled":"")+'>'+esc(st===2?ag("ap_sub"):ag("ap_next"))+'</button></div></section></div>';
  return h;
@@ -2029,6 +2034,7 @@ function apBind(){
  ["apph","apmo"].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener("input",function(){this.value=rwDigits(this.value)})});
  var adi=$("#apdi");if(adi)adi.addEventListener("change",function(){apRead();var v=apV();v.sector="";v.cell="";APF.err="";draw()});
  var ase=$("#apse");if(ase&&ase.tagName==="SELECT")ase.addEventListener("change",function(){apRead();apV().cell="";APF.err="";draw()});
+ document.querySelectorAll(".aprg").forEach(function(b){b.addEventListener("click",function(){apRead();apV().range=b.getAttribute("data-r");APF.err="";draw()})});
  var idn=$("#apid");if(idn)idn.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,16)});
  var pk=$("#appk"),pf=$("#appf");
  if(pk&&pf){
@@ -2044,7 +2050,7 @@ function apBind(){
   apRead();var m=apCheck(APF.st),er=$("#aperr");
   if(m){APF.err=m;er.textContent=m;er.hidden=false;return}
   if(APF.st<2){go(APF.st+1);return}
-  var v=apV(),body={fullName:String(v.name).trim(),phone:"+250"+rwDigits(v.phone),nationalId:String(v.nid).replace(/\s/g,""),province:apProvince(v.district),district:v.district,sector:String(v.sector).trim(),motivation:String(v.why).trim(),momoNumber:"+250"+rwDigits(v.momo),momoProvider:v.prov,photoUrl:v.photo};
+  var v=apV(),body={fullName:String(v.name).trim(),phone:"+250"+rwDigits(v.phone),nationalId:String(v.nid).replace(/\s/g,""),province:apProvince(v.district),district:v.district,sector:String(v.sector).trim(),motivation:String(v.why).trim(),momoNumber:"+250"+rwDigits(v.momo),contactRange:v.range,momoProvider:v.prov,photoUrl:v.photo};
   if(String(v.cell).trim())body.cell=String(v.cell).trim();
   if(String(v.email).trim())body.email=String(v.email).trim();
   APF.busy=true;APF.err="";nx.disabled=true;
