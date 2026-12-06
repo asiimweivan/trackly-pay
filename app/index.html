@@ -2064,7 +2064,7 @@ function apBind(){
   APF.busy=true;APF.err="";nx.disabled=true;
   send("POST","/agents/apply",body).then(function(){APF.busy=false;APF.st=0;APF.v=null;agLoad()}).catch(function(x){
    APF.busy=false;if(x&&x.status===401){clearAll();toLogin();return}
-   APF.err=(x&&x.msg)||ag("ap_fail");draw();
+   APF.err=srvT(x&&x.msg)||ag("ap_fail");draw();
   });
  });
 }
@@ -2189,7 +2189,7 @@ function agBind(){if($("#apw"))apBind();
    er.hidden=true;var b=$("#agsv");b.disabled=true;
    var d=String(mo).replace(/\D/g,"").replace(/^250/,"").replace(/^0/,"");
    var body={momoNumber:"+250"+d,momoProvider:prov};if(em)body.email=em;
-   send("PATCH","/agents/me",body).then(function(p){AG.p=p||AG.p;b.disabled=false;agToast(ag("saved"))}).catch(function(x){b.disabled=false;if(x&&x.status===401){clearAll();toLogin();return}er.textContent=(x&&x.msg)||ag("failed");er.hidden=false});
+   send("PATCH","/agents/me",body).then(function(p){AG.p=p||AG.p;b.disabled=false;agToast(ag("saved"))}).catch(function(x){b.disabled=false;if(x&&x.status===401){clearAll();toLogin();return}er.textContent=srvT(x&&x.msg)||ag("failed");er.hidden=false});
   });
  }
 }
@@ -2713,9 +2713,19 @@ function dlgOpen(html,cls){
  var x=$("#dx");if(x)x.addEventListener("click",modalClose);
 }
 function dlgErr(m){var e=$("#derr");if(e){e.textContent=m;e.hidden=!m}}
+function srvT(m){
+ if(!m||typeof m!=="string"||lang==="en")return m||"";
+ var rw=lang==="rw",L=[
+  [/subscription required|pay for your plan/i,rw?"Gahunda yawe ntiriho. Ishyura kugira ngo ukomeze, cyangwa uhamagare 0785004175.":"Votre offre n'est pas active. Payez pour continuer ou appelez le 0785004175."],
+  [/valid 16-digit Rwanda National ID/i,rw?"Andika nimero y'indangamuntu y'imibare 16 yemewe (itangirana na 1).":"Entrez un num\u00e9ro de carte d'identit\u00e9 rwandaise valide \u00e0 16 chiffres."],
+  [/valid Rwanda .*\+250/i,rw?"Andika nimero ya telefone yemewe y'u Rwanda (+250 ikurikirwa n'imibare 9).":"Entrez un num\u00e9ro rwandais valide (+250 suivi de 9 chiffres)."]
+ ];
+ for(var i=0;i<L.length;i++)if(L[i][0].test(m))return L[i][1];
+ return m;
+}
 function errMsg(e){var t=it();if(e&&e.status===401){clearAll();toLogin();return""}
  if(e&&e.msg&&/allows up to|product limit|limit/i.test(e.msg))return"__limit";
- return e&&e.status?(e.msg||t.errSave):t.errNet}
+ return e&&e.status?(srvT(e.msg)||t.errSave):t.errNet}
 function limitDlg(){
  var t=it(),nx=S.plan==="ubuntu"?"ibanze":"iterambere",p=PLAN[nx];
  dlgOpen('<button class="dx" id="dx" aria-label="Close">'+ico("x")+'</button><div class="dh"><span class="di" style="--c:'+p.color+'">'+ico("lock")+'</span><h2>'+esc(t.limitT)+'</h2><p>'+esc(fill(t.limitX,{max:LIMITS[S.plan],p:p.label}))+'</p></div><div class="da"><a class="pb p" href="/#pricing">'+ico("bolt")+esc(fill(t.upTo,{p:p.label}))+'</a><button class="pb o" id="dc">'+esc(t.cancel)+'</button></div>');
