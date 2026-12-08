@@ -414,6 +414,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .wn .cmp{display:flex;gap:.6rem;margin:.8rem 0 .2rem}.wn .cmp div{flex:1;background:#f6f8fc;border-radius:12px;padding:.55rem .7rem}.wn .cmp span{display:block;font-size:.72rem;color:var(--mut)}.wn .cmp b{font-size:1.05rem;color:var(--ink)}.wn .ms{font-size:.85rem;font-weight:600;color:var(--tealD);margin:.5rem 0 0}
 .wn .tip{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-top:.8rem;padding:.7rem .85rem;border-radius:14px;background:#fff8e8;border:1px solid #f6e2b5;font-size:.86rem}.wn .tip span{flex:1;min-width:180px}
 .wn a.b{display:inline-block;font-weight:800;font-size:.82rem;color:#fff;background:var(--tealD);border-radius:99px;padding:.45rem .95rem}.wn a.sh{display:inline-block;margin-top:.8rem;font-weight:700;font-size:.85rem;color:var(--tealD)}
+.gd{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid #edf0f7;border-radius:18px;padding:.85rem 1.05rem;margin:0 0 1.1rem;box-shadow:var(--sh);text-decoration:none;color:var(--ink)}.gd .gi{flex:none;width:40px;height:40px;border-radius:13px;background:#e6f7f2;color:#0a8577;display:grid;place-items:center}.gd .gi svg{width:20px;height:20px}.gd .gt{flex:1;min-width:0}.gd b{display:block;font-size:.95rem;font-weight:800}.gd small{display:block;font-size:.82rem;color:var(--mut);margin-top:.1rem}.gd .go{color:var(--mut);display:grid}.gd .go svg{width:18px;height:18px}
 .pfc{background:linear-gradient(135deg,var(--hero),var(--hero2));color:#fff;border-radius:16px;padding:1rem 1.1rem;margin:0 0 1.2rem;box-shadow:var(--sh)}
 .pfc small{opacity:.85}
 .pfc .pf1{display:flex;justify-content:space-between;align-items:flex-end;gap:.6rem;flex-wrap:wrap}
@@ -1418,6 +1419,7 @@ function topbar(){
  $("#acc").innerHTML='<div class="acc-h">'+avatar(S.biz&&S.biz.logoUrl,uname(),S.biz&&S.biz.isVerified,48)+'<div><b>'+esc(uname())+'</b><small>'+esc((S.biz&&S.biz.name)||t[S.agent?"agent":"owner"])+'</small><br><span class="chip" style="--pc:'+(S.plan==="ubuntu"?"#64748b":p.color)+'">'+ico("diamond").replace('class="i"','class="i" style="width:11px;height:11px"')+esc(p.label)+'</span></div></div>'+
   '<a href="#/profile" role="menuitem">'+ico("user")+esc(t.myacc)+'</a>'+
   '<a href="/#pricing" role="menuitem">'+ico("diamond")+esc(t.plans)+'</a>'+
+  '<a href="'+gdUrl()+'" target="_blank" rel="noopener" role="menuitem">'+ico("doc")+esc(gdT()[0])+'</a>'+
   '<a href="#/s/notifications" role="menuitem">'+ico("bell")+esc(t.notif)+'</a>'+
   '<a href="#/s/settings" role="menuitem">'+ico("gear")+esc(t.sett)+'</a>'+
   '<a href="mailto:support@ivanexo.com" role="menuitem">'+ico("chat")+esc(t.support)+'</a>'+
@@ -2246,6 +2248,10 @@ function wnCard(sales){
   '<div class="cmp"><div><span>'+esc(w.td)+'</span><b>'+fmtN(rt)+' RWF</b></div><div><span>'+esc(w.yd)+'</span><b>'+fmtN(ry)+' RWF</b></div></div>'+tip+
   (nt>0?'<a class="sh" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(fill(w.msg,{n:nt,r:fmtN(rt)}))+'">'+esc(w.sh)+'</a>':'')+'</section>';
 }
+var GD={en:["How to use Trackly","Step-by-step guide with screens. Read it or download the PDF.","Open guide"],rw:["Uko wakoresha Trackly","Intambwe ku yindi hamwe n'amashusho. Uyisome cyangwa ukuremo PDF.","Fungura"],fr:["Comment utiliser Trackly","Guide pas à pas avec écrans. Lisez-le ou téléchargez le PDF.","Ouvrir"]};
+function gdT(){return GD[lang]||GD.en}
+function gdUrl(){return "/guide.html?l="+(GD[lang]?lang:"en")}
+function gdCard(){var g=gdT();return '<a class="gd" href="'+gdUrl()+'" target="_blank" rel="noopener"><span class="gi">'+ico("doc")+'</span><span class="gt"><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small></span><span class="go">'+ico("chev")+'</span></a>'}
 function vHome(){
  var t=tx();
  if(S.agent)return '<div class="soonc"><span class="pi">'+ico("teamc")+'</span><h1>'+esc(t.agentT)+'</h1><p>'+esc(t.agentX)+'</p><div class="bt"><a class="pb p" href="/get">'+ico("dl")+esc(t.dlA)+'</a></div></div>';
@@ -2282,7 +2288,7 @@ function vHome(){
  }
  if((S.plan==="ubuntu"||S.plan==="ibanze")&&lp>=.7)h+='<a class="ban w" href="/#pricing"><span class="bi">'+ico("alert")+'</span><span style="flex:1"><span>'+esc(fill(t.lim,{n:P.length,m:lim})+(lp>=1?t.limR:t.limL))+'</span><span class="tr" style="display:block"><i style="display:block;width:'+Math.min(lp*100,100)+'%;'+(lp>=1?"background:#ef4444":"")+'"></i></span></span><span class="go">'+ico("chev")+'</span></a>';
  if(out.length)h+='<a class="ban r" href="#/s/inventory"><span class="bi">'+ico("alert")+'</span><span>'+esc(out.length+" × "+t.out)+'</span><span class="go">'+ico("chev")+'</span></a>';
- if(sales.length)h+=wnCard(sales);
+ if(sales.length)h+=wnCard(sales); if(sales.length<15)h+=gdCard();
  function stat(ic,a,l,v,u,extra){return '<div class="stat" style="--a:'+a+'">'+(extra||"")+'<span class="ti">'+ico(ic)+'</span><div class="v">'+v+'</div><div class="u">'+u+'</div><div class="l">'+esc(l)+'</div></div>'}
  var dl=tab==="month"&&growth!==null?'<span class="dl '+(growth>=0?"up":"dn")+'">'+ico(growth>=0?"up":"dn")+Math.abs(growth)+'%</span>':"";
  h+='<div class="stats">'+
