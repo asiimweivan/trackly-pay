@@ -1,0 +1,17 @@
+{
+  "name": "Trackly",
+  "short_name": "Trackly",
+  "description": "Sell, track stock and see your profit.",
+  "id": "/app/",
+  "start_url": "/app/?src=pwa",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#112865",
+  "theme_color": "#112865",
+  "icons": [
+    {"src": "/app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
