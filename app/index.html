@@ -1421,6 +1421,7 @@ function topbar(){
   '<a href="#/profile" role="menuitem">'+ico("user")+esc(t.myacc)+'</a>'+
   '<a href="/#pricing" role="menuitem">'+ico("diamond")+esc(t.plans)+'</a>'+
   '<a href="'+gdUrl()+'" target="_blank" rel="noopener" role="menuitem">'+ico("doc")+esc(gdT()[0])+'</a>'+
+  (pwStandalone()?'':'<a href="/install.html?l='+(GD[lang]?lang:"en")+'" target="_blank" rel="noopener" role="menuitem">'+ico("phone")+esc(PI[lang]||PI.en)+'</a>')+
   '<a href="#/s/notifications" role="menuitem">'+ico("bell")+esc(t.notif)+'</a>'+
   '<a href="#/s/settings" role="menuitem">'+ico("gear")+esc(t.sett)+'</a>'+
   '<a href="mailto:support@ivanexo.com" role="menuitem">'+ico("chat")+esc(t.support)+'</a>'+
@@ -2254,14 +2255,18 @@ function gdT(){return GD[lang]||GD.en}
 function gdUrl(){return "/guide.html?l="+(GD[lang]?lang:"en")}
 function gdCard(){var g=gdT();return '<a class="gd" href="'+gdUrl()+'" target="_blank" rel="noopener"><span class="gi">'+ico("doc")+'</span><span class="gt"><b>'+esc(g[0])+'</b><small>'+esc(g[1])+'</small></span><span class="go">'+ico("chev")+'</span></a>'}
 var PW={en:["Put Trackly on your phone","One tap adds Trackly to your home screen, so you can sell faster.","Install","Not now","On Android: open the browser menu (three dots), then tap Install app or Add to Home screen.","On iPhone: in Safari tap the Share button, then Add to Home Screen."],rw:["Shyira Trackly kuri telefone yawe","Gukanda rimwe bishyira Trackly ku ecran ya telefone, ugurishe vuba.","Shyiraho","Si ubu","Kuri Android: fungura menu ya browser (utudomo dutatu), ukande Install app cyangwa Add to Home screen.","Kuri iPhone: muri Safari kanda Share, hanyuma Add to Home Screen."],fr:["Mettez Trackly sur votre t\u00e9l\u00e9phone","Un seul geste ajoute Trackly \u00e0 votre \u00e9cran d'accueil pour vendre plus vite.","Installer","Plus tard","Sur Android : ouvrez le menu du navigateur (trois points), puis Installer l'application ou Ajouter \u00e0 l'\u00e9cran d'accueil.","Sur iPhone : dans Safari touchez Partager, puis Sur l'\u00e9cran d'accueil."]};
+var PD={en:["Install Trackly on this computer","Opens in its own window like an app, and keeps you signed in.","Install","Not now","Click the install icon at the right end of the address bar, or open the browser menu and choose Install Trackly."],rw:["Shyira Trackly kuri mudasobwa","Ifunguka mu idirishya ryayo nka porogaramu, kandi ntikuvana muri konti.","Shyiraho","Si ubu","Kanda ikirango cya install kiri iburyo bwa address bar, cyangwa ufungure menu ya browser ukande Install Trackly."],fr:["Installez Trackly sur cet ordinateur","S'ouvre dans sa propre fen\u00eatre comme une application et reste connect\u00e9.","Installer","Plus tard","Cliquez sur l'ic\u00f4ne d'installation \u00e0 droite de la barre d'adresse, ou ouvrez le menu du navigateur puis Installer Trackly."]};
+var PI={en:"Install Trackly",rw:"Shyira Trackly",fr:"Installer Trackly"};
+var INST=/[?&]install=1/.test(location.search);
 var pwDP=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();pwDP=e});
 window.addEventListener("appinstalled",function(){pwDP=null;try{localStorage.setItem("tk_pwa_done","1")}catch(x){}var c=document.getElementById("pwc");if(c)c.remove()});
 function pwIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
 function pwAnd(){return /android/i.test(navigator.userAgent)}
 function pwStandalone(){return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true}
-function pwOk(){if(pwStandalone())return false;if(!pwIOS()&&!pwAnd())return false;try{if(localStorage.getItem("tk_pwa_done"))return false;var n=+localStorage.getItem("tk_pwa_no")||0;if(n&&Date.now()-n<6048e5)return false}catch(x){}return true}
-function pwCard(){var p=PW[lang]||PW.en;return '<div class="gd pw" id="pwc"><span class="gi">'+ico("phone")+'</span><span class="gt"><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small><small id="pwh" hidden>'+esc(pwIOS()?p[5]:p[4])+'</small></span><span class="pwb"><button type="button" class="pwi" data-pw="go">'+esc(p[2])+'</button><button type="button" data-pw="no">'+esc(p[3])+'</button></span></div>'}
+function pwDesk(){return !pwIOS()&&!pwAnd()}
+function pwOk(){if(pwStandalone())return false;if(pwDesk()&&!INST&&!pwDP)return false;try{if(localStorage.getItem("tk_pwa_done"))return false;if(!INST){var n=+localStorage.getItem("tk_pwa_no")||0;if(n&&Date.now()-n<6048e5)return false}}catch(x){}return true}
+function pwCard(){var p=pwDesk()?(PD[lang]||PD.en):(PW[lang]||PW.en);return '<div class="gd pw" id="pwc"><span class="gi">'+ico("phone")+'</span><span class="gt"><b>'+esc(p[0])+'</b><small>'+esc(p[1])+'</small><small id="pwh" hidden>'+esc(pwIOS()?p[5]:p[4])+'</small></span><span class="pwb"><button type="button" class="pwi" data-pw="go">'+esc(p[2])+'</button><button type="button" data-pw="no">'+esc(p[3])+'</button></span></div>'}
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-pw]"):null;if(!b)return;var k=b.getAttribute("data-pw"),c=document.getElementById("pwc");if(k==="no"){try{localStorage.setItem("tk_pwa_no",String(Date.now()))}catch(x){}if(c)c.remove();return}if(pwDP&&!pwIOS()){pwDP.prompt();pwDP.userChoice.then(function(r){pwDP=null;if(r&&r.outcome==="accepted"){try{localStorage.setItem("tk_pwa_done","1")}catch(x){}if(c)c.remove()}})}else{var h=document.getElementById("pwh");if(h)h.hidden=false}});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/app/sw.js",{scope:"/app/"}).catch(function(){})})}
 function vHome(){
@@ -2300,7 +2305,7 @@ function vHome(){
  }
  if((S.plan==="ubuntu"||S.plan==="ibanze")&&lp>=.7)h+='<a class="ban w" href="/#pricing"><span class="bi">'+ico("alert")+'</span><span style="flex:1"><span>'+esc(fill(t.lim,{n:P.length,m:lim})+(lp>=1?t.limR:t.limL))+'</span><span class="tr" style="display:block"><i style="display:block;width:'+Math.min(lp*100,100)+'%;'+(lp>=1?"background:#ef4444":"")+'"></i></span></span><span class="go">'+ico("chev")+'</span></a>';
  if(out.length)h+='<a class="ban r" href="#/s/inventory"><span class="bi">'+ico("alert")+'</span><span>'+esc(out.length+" × "+t.out)+'</span><span class="go">'+ico("chev")+'</span></a>';
- if(sales.length)h+=wnCard(sales); if(sales.length&&pwOk())h+=pwCard();else if(sales.length<15)h+=gdCard();
+ if(sales.length)h+=wnCard(sales); if((sales.length||INST)&&pwOk())h+=pwCard();else if(sales.length<15)h+=gdCard();
  function stat(ic,a,l,v,u,extra){return '<div class="stat" style="--a:'+a+'">'+(extra||"")+'<span class="ti">'+ico(ic)+'</span><div class="v">'+v+'</div><div class="u">'+u+'</div><div class="l">'+esc(l)+'</div></div>'}
  var dl=tab==="month"&&growth!==null?'<span class="dl '+(growth>=0?"up":"dn")+'">'+ico(growth>=0?"up":"dn")+Math.abs(growth)+'%</span>':"";
  h+='<div class="stats">'+

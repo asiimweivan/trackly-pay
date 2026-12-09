@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112865">
+<title>Install Trackly on your phone or computer</title>
+<meta name="description" content="Install Trackly on your phone or computer in one tap. No big download, always the latest version. Made by Ivanexo, Kigali.">
+<link rel="icon" type="image/png" href="/app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--hero:#112865;--ink:#0f2150;--mut:#5b6685;--teal:#0fa68c;--bg:#f4f6fb;--line:#e0e5ef}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.hero{background:var(--hero);color:#fff;padding:1.1rem 1.25rem 5.4rem}
+.in{max-width:600px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem}
+.top a{color:#b8c4e6;font-size:.88rem;text-decoration:none}
+.lang{display:flex}
+.lang button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#d3dbf2;padding:.38rem .75rem;font:inherit;font-weight:700;font-size:.78rem;cursor:pointer}
+.lang button:first-child{border-radius:9px 0 0 9px}.lang button:last-child{border-radius:0 9px 9px 0}
+.lang button+button{border-left:0}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.ic{width:84px;height:84px;border-radius:20px;display:block;margin-bottom:1.2rem}
+h1{font-size:clamp(1.8rem,7.6vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 .7rem}
+.lead{font-size:1.06rem;color:#b8c4e6;margin:0 0 1.6rem;max-width:32em}
+.go{display:flex;align-items:center;justify-content:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;font-size:1.1rem;padding:1.1rem 1.2rem;border-radius:16px;box-shadow:0 12px 28px rgba(15,166,140,.35)}
+.go:hover{background:#12b79b}
+.go:focus-visible,.lang button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sub{text-align:center;color:#93a3d0;font-size:.84rem;margin-top:.75rem}
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;margin-top:-2.4rem;position:relative;padding:2rem 1.25rem 3rem}
+h2{font-size:1.25rem;margin:0 0 1rem;letter-spacing:-.01em}
+.c{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.05rem 1.1rem;margin-bottom:.8rem}
+.c.me{border:2px solid var(--teal)}
+.c h3{margin:0 0 .35rem;font-size:1.02rem}
+.c .tag{display:none;font-size:.74rem;font-weight:800;color:#fff;background:var(--teal);border-radius:20px;padding:.1rem .55rem;margin-left:.4rem}
+.c.me .tag{display:inline-block}
+.c ol{margin:.3rem 0 0;padding-left:1.2rem;color:var(--mut);font-size:.94rem}
+.c li{margin:.2rem 0}
+.c strong{color:var(--ink)}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:0 0 1.8rem}
+.why div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;font-size:.9rem;color:var(--mut)}
+.why b{display:block;color:var(--ink);font-size:.97rem;margin-bottom:.1rem}
+.note{font-size:.9rem;color:var(--mut);margin:1.4rem 0 0}
+.note a{color:#0b8a74;font-weight:700}
+@media(max-width:480px){.why{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div class="top"><a href="/">Trackly</a><div class="lang"><button data-l="en">EN</button><button data-l="rw">RW</button><button data-l="fr">FR</button></div></div>
+ <img class="ic" src="/app/icons/icon-192.png" alt="Trackly">
+ <h1 id="h"></h1>
+ <p class="lead" id="p"></p>
+ <a class="go" id="go" href="/app/?install=1"></a>
+ <div class="sub" id="s"></div>
+</div></header>
+<main class="sheet"><div class="in">
+ <div class="why" id="why"></div>
+ <h2 id="h2"></h2>
+ <div id="cards"></div>
+ <p class="note" id="n"></p>
+</div></main>
+<script>
+(function(){
+var D={
+en:{h:"Install Trackly on your phone or computer",p:"One tap puts Trackly on your home screen or desktop. It opens like an app, keeps you signed in, and is always the newest version.",go:"Open Trackly and install",s:"Free to install. Same account, same plan.",
+why:[["Small","No 72 MB file. It installs in seconds."],["Stays signed in","Open it and sell. No login every time."],["Any device","Android, iPhone, Windows and Mac."],["Always updated","New features arrive by themselves."]],
+h2:"How to install on your device",tag:"Your device",
+c:[["Android phone","Chrome",["Tap <strong>Open Trackly and install</strong>.","Tap <strong>Install</strong> on the card. Or open the browser menu (three dots) and tap <strong>Install app</strong>.","Open Trackly from your home screen."]],
+["iPhone","Safari",["Open this page in <strong>Safari</strong>.","Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.","Tap <strong>Add</strong>. Trackly appears on your home screen."]],
+["Windows or Mac computer","Chrome or Edge",["Tap <strong>Open Trackly and install</strong>.","Click the <strong>install icon</strong> at the right end of the address bar, or open the menu and click <strong>Install Trackly</strong>.","Trackly opens in its own window. Pin it to your taskbar or Dock."]]],
+n:'Android users can also <a href="/get">download the Android app file</a>. It is large and needs extra permissions, so the install above is easier.'},
+rw:{h:"Shyira Trackly kuri telefone cyangwa mudasobwa",p:"Ukanze rimwe, Trackly ijya kuri ecran ya telefone cyangwa kuri mudasobwa. Ifunguka nka porogaramu, ntikuvana muri konti, kandi buri gihe ni verisiyo nshya.",go:"Fungura Trackly uyishyireho",s:"Kuyishyiraho ni ubuntu. Konti imwe, gahunda imwe.",
+why:[["Ntoya","Nta dosiye ya 72 MB. Ishyirwaho mu masegonda."],["Ntuvamo","Uyifungura ugahita ugurisha. Nta kongera kwinjira buri gihe."],["Igikoresho cyose","Android, iPhone, Windows na Mac."],["Ihora ivuguruye","Ibishya bije biza byonyine."]],
+h2:"Uko uyishyira ku gikoresho cyawe",tag:"Igikoresho cyawe",
+c:[["Telefone ya Android","Chrome",["Kanda <strong>Fungura Trackly uyishyireho</strong>.","Kanda <strong>Install</strong> ku ikarita. Cyangwa ufungure menu ya browser (utudomo dutatu) ukande <strong>Install app</strong>.","Fungura Trackly ukoresheje ikirango kiri kuri ecran."]],
+["iPhone","Safari",["Fungura uru rupapuro muri <strong>Safari</strong>.","Kanda <strong>Share</strong>, hanyuma <strong>Add to Home Screen</strong>.","Kanda <strong>Add</strong>. Trackly igaragara kuri ecran ya telefone."]],
+["Mudasobwa (Windows cyangwa Mac)","Chrome cyangwa Edge",["Kanda <strong>Fungura Trackly uyishyireho</strong>.","Kanda <strong>ikirango cya install</strong> kiri iburyo bwa address bar, cyangwa ufungure menu ukande <strong>Install Trackly</strong>.","Trackly ifunguka mu idirishya ryayo. Yishyire kuri taskbar cyangwa Dock."]]],
+n:'Abakoresha Android bashobora no <a href="/get">gukuramo dosiye ya porogaramu ya Android</a>. Ni nini kandi ikenera uburenganzira bwiyongereye, ni yo mpamvu ibyo hejuru byoroshye.'},
+fr:{h:"Installez Trackly sur votre t&eacute;l&eacute;phone ou ordinateur",p:"Un geste place Trackly sur votre &eacute;cran d'accueil ou votre bureau. Il s'ouvre comme une application, reste connect&eacute; et est toujours \u00e0 jour.",go:"Ouvrir Trackly et installer",s:"Installation gratuite. M\u00eame compte, m\u00eame plan.",
+why:[["L\u00e9ger","Pas de fichier de 72 Mo. Install\u00e9 en quelques secondes."],["Reste connect\u00e9","Ouvrez et vendez. Pas de connexion \u00e0 chaque fois."],["Tout appareil","Android, iPhone, Windows et Mac."],["Toujours \u00e0 jour","Les nouveaut\u00e9s arrivent toutes seules."]],
+h2:"Comment installer sur votre appareil",tag:"Votre appareil",
+c:[["T\u00e9l\u00e9phone Android","Chrome",["Touchez <strong>Ouvrir Trackly et installer</strong>.","Touchez <strong>Installer</strong> sur la carte, ou ouvrez le menu du navigateur (trois points) puis <strong>Installer l'application</strong>.","Ouvrez Trackly depuis votre \u00e9cran d'accueil."]],
+["iPhone","Safari",["Ouvrez cette page dans <strong>Safari</strong>.","Touchez <strong>Partager</strong>, puis <strong>Sur l'\u00e9cran d'accueil</strong>.","Touchez <strong>Ajouter</strong>. Trackly appara\u00eet sur votre \u00e9cran d'accueil."]],
+["Ordinateur Windows ou Mac","Chrome ou Edge",["Touchez <strong>Ouvrir Trackly et installer</strong>.","Cliquez sur l'<strong>ic\u00f4ne d'installation</strong> \u00e0 droite de la barre d'adresse, ou ouvrez le menu puis <strong>Installer Trackly</strong>.","Trackly s'ouvre dans sa propre fen\u00eatre. \u00c9pinglez-le \u00e0 la barre des t\u00e2ches ou au Dock."]]],
+n:'Sur Android, vous pouvez aussi <a href="/get">t\u00e9l\u00e9charger le fichier de l\'application Android</a>. Il est lourd et demande des autorisations suppl\u00e9mentaires, l\'installation ci-dessus est plus simple.'}
+};
+var ua=navigator.userAgent||"";
+var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var me=ios?1:(/android/i.test(ua)?0:2);
+function pick(){var q=(location.search.match(/[?&]l=(en|rw|fr)/)||[])[1];if(q)return q;try{var s=localStorage.getItem("tk_lang");if(D[s])return s}catch(e){}var n=(navigator.language||"en").toLowerCase();return n.indexOf("rw")===0?"rw":n.indexOf("fr")===0?"fr":"en"}
+function set(l){var d=D[l];document.documentElement.lang=l;try{localStorage.setItem("tk_lang",l)}catch(e){}
+document.getElementById("h").innerHTML=d.h;document.getElementById("p").innerHTML=d.p;document.getElementById("go").innerHTML=d.go;document.getElementById("s").innerHTML=d.s;document.getElementById("h2").innerHTML=d.h2;document.getElementById("n").innerHTML=d.n;
+document.getElementById("why").innerHTML=d.why.map(function(w){return"<div><b>"+w[0]+"</b>"+w[1]+"</div>"}).join("");
+document.getElementById("cards").innerHTML=d.c.map(function(c,i){return'<div class="c'+(i===me?" me":"")+'"><h3>'+c[0]+' <small style="color:#5b6685;font-weight:600">('+c[1]+')</small><span class="tag">'+d.tag+'</span></h3><ol>'+c[2].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol></div>"}).join("");
+document.title=d.h.replace(/&eacute;/g,"\u00e9");
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l))})}
+[].forEach.call(document.querySelectorAll(".lang button"),function(b){b.onclick=function(){set(b.getAttribute("data-l"))}});
+set(pick());
+})();
+</script>
+</body>
+</html>
