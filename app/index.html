@@ -1736,7 +1736,7 @@ function vPlans(){
  var h='<div class="pqw"><div class="pqh"><h1>'+esc(PL.first?fill(q.wel,{n:(uname()||"").split(" ")[0]}):q.t)+'</h1><p>'+esc(PL.first?q.wx:q.x)+'</p>'+
  '<div class="pycy pqcy" role="group"><button type="button" data-c="monthly" aria-pressed="'+(PY.cyc==="monthly")+'">'+esc(q.mo)+'</button><button type="button" data-c="yearly" aria-pressed="'+(PY.cyc==="yearly")+'">'+esc(q.yr)+' <em>'+esc(q.yrs)+'</em></button></div></div>';
  h+='<div class="pqg">'+keys.map(function(k){
-  var pl=PLAN[k],pr=k==="ubuntu"?0:pyPrice(k,PY.cyc),svc=plSvcs(k),pv=(PL.paid&&k==="ibanze")?null:plPrev(k);
+  var pl=PLAN[k],pr=k==="ubuntu"?0:pyPrice(k,PY.cyc),svc=(PL.paid&&k==="ibanze")?plSvcs("ubuntu").concat(plSvcs("ibanze")):plSvcs(k),pv=(PL.paid&&k==="ibanze")?null:plPrev(k);
   var lim=LIMITS[k]<0?q.unl:fmtN(LIMITS[k]),stf=k==="inkunga"?q.unl:k==="iterambere"?"2":q.own;
   var btn;
   if(k==="ubuntu"){btn=cur==="ubuntu"?'<button class="pqb" data-free="1">'+esc(q.start)+'</button>':'<button class="pqb" disabled>'+esc(q.incl)+'</button>'}
