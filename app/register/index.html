@@ -357,7 +357,7 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
     var guess=nav.indexOf("fr")===0?"fr":(nav.indexOf("rw")===0||nav.indexOf("kin")===0?"rw":"en");
     lang=T[q]?q:(T[sv]?sv:guess);
     if(T[q])localStorage.setItem("tk_lang",q);
-    var pl=new URLSearchParams(location.search).get("plan");if(pl)localStorage.setItem("tk_plan_intent",pl);
+    var pl=new URLSearchParams(location.search).get("plan");if(pl)localStorage.setItem("tk_plan_intent",pl);var pfl=new URLSearchParams(location.search).get("flow");if(pfl==="paid"){localStorage.setItem("tk_choose_plan","1");localStorage.setItem("tk_paid_first","1")}
     var rfc=new URLSearchParams(location.search).get("ref");if(rfc){var rfe=document.getElementById("ref");if(rfe)rfe.value=rfc.replace(/[^A-Za-z0-9-]/g,"").toUpperCase().slice(0,30)}
   }catch(e){}
   function tr(k){return T[lang][k]||T.en[k]||k}
@@ -587,7 +587,7 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
     $("#okTitle").textContent=tr("ok_t")+first+"!";
     $("#okText").textContent=tr(agent?"ok_agent":"ok_x");
     $("#okDash").hidden=false;
-    try{if(!agent){localStorage.setItem("tk_first_qs","1");setTimeout(function(){location.href="/app/"},1600)}}catch(e){}
+    try{if(!agent){if(localStorage.getItem("tk_paid_first")!=="1")localStorage.setItem("tk_first_qs","1");setTimeout(function(){location.href="/app/"},1600)}}catch(e){}
     window.scrollTo({top:0,behavior:"smooth"});
   }
   var session=null;
