@@ -371,6 +371,7 @@ select.in:disabled{background-color:var(--bg);color:#9aa4bd;cursor:not-allowed}
   function apply(){
     var d=T[lang];
     $$("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(d[k]!=null)e.textContent=d[k]});
+    try{if(localStorage.getItem("tk_paid_first")==="1"){var sb=document.querySelector('[data-t="sub"]');if(sb)sb.textContent={en:"It takes about two minutes.",rw:"Bitwara iminota nka ibiri.",fr:"Cela prend environ deux minutes."}[lang]||sb.textContent}}catch(e){}
     $$("img[data-img]").forEach(function(i){i.src="/img/tk-"+lang+"-"+i.getAttribute("data-img")+".webp"});
     document.documentElement.lang=lang;syncLang();
     $("#eye").setAttribute("aria-label",tr(state.pw?"eye_hide":"eye_show"));
