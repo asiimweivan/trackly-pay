@@ -1645,7 +1645,7 @@ function pyWait(d,key,base,pf0,run,slow){
 function pyDone(key){
  var pl=PLAN[key];
  dlgOpen('<div class="dh"><span class="di" style="--c:#0fa68c">'+ico("check")+'</span><h2>'+esc(pyt("ok"))+'</h2><p>'+esc(pyt("okx",{p:pl.label}))+'</p></div><div class="da"><button class="pb p" id="pyd">'+esc(pyt("go"))+'</button></div>','pydl');
- $("#pyd").addEventListener("click",function(){var pf=!!PL.paid;pyClose();PL.first=false;PL.paid=false;if(/^#\/plans/.test(location.hash))location.hash="#/";load();if(pf)setTimeout(function(){try{if(!S.sales.length)qsOpen()}catch(e){}},1500)});
+ $("#pyd").addEventListener("click",function(){var pf=false;try{pf=localStorage.getItem("tk_paid_first")==="1";localStorage.removeItem("tk_paid_first")}catch(e){}pyClose();PL.first=false;PL.paid=false;if(/^#\/plans/.test(location.hash))location.hash="#/";load();if(pf)setTimeout(function(){try{if(!S.sales.length)qsOpen()}catch(e){}},1500)});
 }
 function pyFail(){
  dlgOpen('<button class="dx" id="dx" aria-label="Close">'+ico("x")+'</button><div class="dh"><span class="di" style="--c:#c0392b">'+ico("alert")+'</span><h2>'+esc(pyt("fl"))+'</h2><p>'+esc(pyt("fx"))+'</p></div><div class="da"><button class="pb o" id="dc">'+esc(pyt("cancel"))+'</button><button class="pb p" id="pyr">'+esc(pyt("retry"))+'</button></div><p class="pyhelp">'+esc(pyt("help"))+'</p>','pydl');
@@ -1668,7 +1668,7 @@ function payIntent(){
  var fq=false;try{fq=localStorage.getItem("tk_first_qs")==="1";if(fq)localStorage.removeItem("tk_first_qs")}catch(e){}
  if(fq&&!S.sales.length&&!(PLAN[k]&&k!=="ubuntu")){location.hash="#/";setTimeout(function(){if(!S.sales.length)qsOpen()},700);return}
  var ch=false;try{ch=localStorage.getItem("tk_choose_plan")==="1";if(ch)localStorage.removeItem("tk_choose_plan")}catch(e){}
- var pfp=false;try{pfp=localStorage.getItem("tk_paid_first")==="1";if(pfp)localStorage.removeItem("tk_paid_first")}catch(e){}
+ var pfp=false;try{pfp=localStorage.getItem("tk_paid_first")==="1"}catch(e){}
  if(ch&&!(PLAN[k]&&k!=="ubuntu")&&S.plan==="ubuntu"){PL.first=true;PL.paid=pfp;location.hash="#/plans";return}
  if(PLAN[k]&&k!=="ubuntu"&&!(S.sub&&S.sub.isActive&&S.plan===k&&S.sub.currentPeriodEnd))setTimeout(function(){pyOpen(k)},350);
 }
@@ -1729,14 +1729,15 @@ function passOn(d){return !!psEnd(d)}
 function psFmt(e){try{return e.toLocaleDateString(lang==="rw"?"rw-RW":lang==="fr"?"fr-FR":"en-GB",{day:"numeric",month:"short"})}catch(x){return e.toDateString()}}
 function psSvcs(){return Object.keys(GATE).filter(function(d){return RANK[GATE[d][2]]>=1})}
 function plSvcs(k){return Object.keys(GATE).filter(function(d){return GATE[d][2]===k&&d!=="notifications"&&d!=="settings"&&d!=="profile"})}
+function plPaid(){try{return localStorage.getItem("tk_paid_first")==="1"&&S.plan==="ubuntu"}catch(e){return false}}
 function plPrev(k){var o=["ubuntu","ibanze","iterambere","inkunga"];return o[o.indexOf(k)-1]}
 
 function vPlans(){
- var q=plt(),cur=S.plan,own=pyOwner(),keys=PL.paid?["ibanze","iterambere","inkunga"]:["ubuntu","ibanze","iterambere","inkunga"];
+ var q=plt(),cur=S.plan,own=pyOwner(),keys=plPaid()?["ibanze","iterambere","inkunga"]:["ubuntu","ibanze","iterambere","inkunga"];
  var h='<div class="pqw"><div class="pqh"><h1>'+esc(PL.first?fill(q.wel,{n:(uname()||"").split(" ")[0]}):q.t)+'</h1><p>'+esc(PL.first?q.wx:q.x)+'</p>'+
  '<div class="pycy pqcy" role="group"><button type="button" data-c="monthly" aria-pressed="'+(PY.cyc==="monthly")+'">'+esc(q.mo)+'</button><button type="button" data-c="yearly" aria-pressed="'+(PY.cyc==="yearly")+'">'+esc(q.yr)+' <em>'+esc(q.yrs)+'</em></button></div></div>';
  h+='<div class="pqg">'+keys.map(function(k){
-  var pl=PLAN[k],pr=k==="ubuntu"?0:pyPrice(k,PY.cyc),svc=(PL.paid&&k==="ibanze")?plSvcs("ubuntu").concat(plSvcs("ibanze")):plSvcs(k),pv=(PL.paid&&k==="ibanze")?null:plPrev(k);
+  var pl=PLAN[k],pr=k==="ubuntu"?0:pyPrice(k,PY.cyc),svc=(plPaid()&&k==="ibanze")?plSvcs("ubuntu").concat(plSvcs("ibanze")):plSvcs(k),pv=(plPaid()&&k==="ibanze")?null:plPrev(k);
   var lim=LIMITS[k]<0?q.unl:fmtN(LIMITS[k]),stf=k==="inkunga"?q.unl:k==="iterambere"?"2":q.own;
   var btn;
   if(k==="ubuntu"){btn=cur==="ubuntu"?'<button class="pqb" data-free="1">'+esc(q.start)+'</button>':'<button class="pqb" disabled>'+esc(q.incl)+'</button>'}
